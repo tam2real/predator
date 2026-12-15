@@ -16,6 +16,8 @@
     --gold: #ffe164;
     --muted: #4a4a60;
     --text: #dddde8;
+    --accent: #00c8ff;
+    --accent-dim: rgba(0,200,255,0.1);
     --mono: 'Courier New', monospace;
     --body: 'Segoe UI', sans-serif;
   }
@@ -43,10 +45,7 @@
   .btn:hover { color: var(--text); border-color: rgba(255,255,255,0.28); }
   .btn.primary { border-color: rgba(0,200,255,0.45); color: var(--blue); }
   .btn.primary:hover { background: rgba(0,200,255,0.1); }
-  .btn.danger { border-color: rgba(255,80,80,0.4); color: var(--red); }
-  .btn.danger:hover { background: rgba(255,80,80,0.1); }
   .btn:disabled { opacity: 0.35; cursor: not-allowed; }
-  .btn.active { color: var(--blue); border-color: rgba(0,200,255,0.5); background: rgba(0,200,255,0.08); }
 
   .status-chip {
     font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
@@ -55,20 +54,6 @@
   .status-chip.ok { color: var(--green); border-color: rgba(80,255,140,0.35); }
   .status-chip.err { color: var(--red); border-color: rgba(255,80,80,0.4); }
   .status-chip.warn { color: var(--gold); border-color: rgba(255,225,100,0.4); }
-
-  .risk-wrap {
-    padding: 10px 16px; background: rgba(9,9,15,0.85); border-bottom: 1px solid rgba(255,255,255,0.05);
-    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-  }
-  .risk-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); min-width: 110px; }
-  .risk-track { flex: 1; min-width: 160px; height: 10px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.06); position: relative; overflow: hidden; }
-  .risk-fill { height: 100%; width: 0%; transition: width 0.5s ease, background 0.3s; background: var(--green); }
-  .risk-fill.warn { background: var(--gold); }
-  .risk-fill.crit { background: var(--red); }
-  .risk-fill.hard { background: var(--red); box-shadow: 0 0 10px rgba(255,80,80,0.7); }
-  .risk-meta { font-family: var(--mono); font-size: 11px; color: var(--text); }
-  .risk-meta span { color: var(--muted); }
-  .risk-ticks { display: flex; gap: 12px; font-size: 9px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.06em; }
 
   .main-grid {
     flex: 1; overflow: hidden; display: grid;
@@ -166,96 +151,16 @@
     font-size: 10px; color: var(--muted); font-family: var(--mono); letter-spacing: 0.06em;
   }
 
-  /* Open trade panel */
-  #trade-panel {
-    display: none; position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
-    z-index: 50; width: min(440px, calc(100vw - 24px));
-    background: var(--card); border: 1px solid rgba(0,200,255,0.35);
-    box-shadow: 0 12px 40px rgba(0,0,0,0.65), 0 0 24px rgba(0,200,255,0.08);
-    padding: 16px;
-  }
-  #trade-panel.show { display: block; animation: itemIn 0.25s ease; }
-  .panel-title { font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
-  .panel-title .x { cursor: pointer; color: var(--muted); font-size: 16px; line-height: 1; padding: 2px 6px; }
-  .panel-title .x:hover { color: var(--text); }
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .field { display: flex; flex-direction: column; gap: 4px; }
-  .field.full { grid-column: 1 / -1; }
-  .field label { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-  .field input, .field select {
-    background: #0a0a14; border: 1px solid rgba(255,255,255,0.1); color: var(--text);
-    font-family: var(--mono); font-size: 13px; padding: 8px 10px; outline: none;
-    transition: border-color 0.2s; width: 100%;
-  }
-  .field input:focus, .field select:focus { border-color: rgba(0,200,255,0.5); }
-  .panel-actions { display: flex; gap: 8px; margin-top: 14px; }
-  .panel-actions .btn { flex: 1; }
-  #trade-error { display: none; margin-top: 10px; font-size: 11px; color: var(--red); font-family: var(--mono); }
-  #trade-error.show { display: block; }
-
-  #toast {
-    position: fixed; bottom: 48px; left: 50%; transform: translateX(-50%);
-    z-index: 60; padding: 10px 16px; background: var(--card);
-    border: 1px solid rgba(0,200,255,0.4); color: var(--text);
-    font-size: 12px; font-family: var(--mono); opacity: 0;
-    pointer-events: none; transition: opacity 0.25s;
-  }
-  #toast.show { opacity: 1; }
-  #toast.err { border-color: rgba(255,80,80,0.5); color: var(--red); }
+  .account-box { margin-bottom: 12px; padding: 10px; border: 1px solid rgba(255,255,255,0.05); background: rgba(2,8,20,0.5); }
+  .account-label { display: block; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+  .account-select { width: 100%; background: #0a0a14; border: 1px solid rgba(255,255,255,0.1); color: var(--text); font-family: var(--mono); font-size: 11px; padding: 6px; outline: none; }
+  .account-select:focus { border-color: rgba(0,200,255,0.5); }
 
   @media (max-width: 900px) {
     .main-grid { grid-template-columns: 1fr; }
     .left-panel { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.04); max-height: 300px; }
   }
 
-  /* Trader building cards */
-  .slot-card { border:1px solid var(--border);border-radius:8px;padding:10px;background:rgba(2,8,20,.9); }
-  .slot-card.win  { border-color:rgba(37,209,122,.55); }
-  .slot-card.lose { border-color:rgba(255,92,92,.55); }
-  .slot-card.halt { border-color:rgba(255,176,32,.55); }
-  .slot-card.empty{ opacity:.55; border-style:dashed; }
-  .slot-hd { display:flex;justify-content:space-between;align-items:center;margin-bottom:7px; }
-  .slot-hd b { font-size:12px;letter-spacing:.06em; }
-  .slot-sym { font-size:10px;color:var(--muted); }
-  .slot-assign { width:100%;background:#0a0a14;border:1px solid var(--border);color:var(--text);
-                 font-family:var(--mono);font-size:10px;padding:4px;border-radius:4px; }
-  .slot-meta { font-size:10px;color:var(--muted);margin-top:6px; }
-  .slot-detail { font-size:11px;margin-top:3px; }
-  .slot-foot { font-size:9px;color:var(--muted);margin-top:5px; }
-  /* Position presets — your working sizes, one click.
-     Margin is DOLLARS. $2,000 at 5x = a $10,000 position. */
-  .preset-row { display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;grid-column:1/-1; }
-  .preset-btn {
-    background:rgba(0,200,255,.06); border:1px solid rgba(0,200,255,.28); color:var(--accent);
-    border-radius:5px; padding:5px 10px; font-size:10px; cursor:pointer; font-family:var(--mono);
-    letter-spacing:.04em;
-  }
-  .preset-btn:hover { background:rgba(0,200,255,.15); border-color:var(--accent); }
-  .preset-btn small { display:block; color:var(--muted); font-size:9px; letter-spacing:0; }
-  .pos-readout { grid-column:1/-1; font-size:11px; color:var(--text);
-    background:rgba(2,8,20,.7); border:1px solid var(--line); border-radius:6px;
-    padding:8px 10px; margin-top:8px; font-variant-numeric:tabular-nums; }
-  .pos-readout b { color:var(--accent); }
-
-  .mkt-btn { background:rgba(37,209,122,.1);border:1px solid rgba(37,209,122,.4);
-             color:var(--good);border-radius:4px;padding:3px 9px;font-size:10px;
-             cursor:pointer;font-family:inherit;letter-spacing:.06em;margin-top:4px; }
-  .mkt-btn:hover { background:rgba(37,209,122,.22); }
-  .mkt-note { font-size:9px;color:var(--muted);margin-top:3px;grid-column:1/-1; }
-  .tp-fill { background: linear-gradient(90deg, #2f8f5b, #50ff8c); }
-  .tp-wrap .risk-meta span:first-child { color: var(--green); }
-  .tp-mode { font-size: 9px; color: var(--muted); letter-spacing: .12em; margin-left: 6px; }
-  .tp-wrap.protect .risk-label { color: var(--gold); }
-  .edit-wrap .limit-edit { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
-  .limit-edit label { display: grid; gap: 3px; font-size: 10px; letter-spacing: .12em;
-                      text-transform: uppercase; color: var(--muted); }
-  .limit-edit input[type="number"] { width: 110px; height: 28px; padding: 0 8px;
-    background: #05050c; color: var(--text); border: 1px solid #23233a; border-radius: 6px;
-    font: 12px 'Courier New', monospace; }
-  .limit-edit .auto-lbl { display: flex; align-items: center; gap: 6px; text-transform: none;
-                          letter-spacing: .04em; font-size: 11px; }
-  #limits-saved { font-size: 11px; min-width: 120px; }
-</style>
 </style>
 </head>
 <body>
@@ -265,7 +170,7 @@
   <header class="hdr">
     <div>
       <div class="hdr-title">Predator</div>
-      <div class="hdr-sub">Market Scanner · port 3001</div>
+      <div class="hdr-sub">Scanner · ranked setups</div>
     </div>
     <div class="hdr-actions">
       <span id="conn" class="status-chip">connecting…</span>
@@ -273,68 +178,25 @@
       <span id="market-state" class="status-chip">unknown</span>
       <span id="feed-status" class="status-chip">CACHED</span>
       <span id="fear-greed" class="status-chip">FG: --</span>
-        <button id="btn-gaze" class="btn" type="button">Gaze Dashboard</button>
+      <button id="btn-gaze" class="btn" type="button">Gaze Dashboard</button>
       <button id="btn-overseer" class="btn" type="button">Overseer Dashboard</button>
       <button id="btn-scan" class="btn primary" type="button">Rescan</button>
-      <button id="btn-traders" class="btn primary" type="button">Traders</button>
-      <button id="btn-market-view" class="btn primary" type="button">📈 Market View</button>
-      <button id="btn-trade" class="btn" type="button">Open Trade</button>
-      <button id="btn-briefing" class="btn" type="button">Daily Briefing</button>
+      <button id="btn-market-view" class="btn primary" type="button">Market View</button>
     </div>
   </header>
 
-  <div class="risk-wrap">
-    <div class="risk-label">Daily Risk</div>
-    <div class="risk-track"><div id="risk-fill" class="risk-fill"></div></div>
-    <div class="risk-meta"><span id="risk-used">$0</span> / <span id="risk-limit">$500</span></div>
-    <div class="risk-ticks"><span>soft 50%</span><span>warn 80%</span><span>hard 100%</span></div>
-  </div>
-
-  <!-- Daily Take Profit: the same meter for the other side of the day. Both
-       read the same status object on the same poll, so they cannot disagree,
-       and both reset together because both come from today's closed book. -->
-  <div class="risk-wrap tp-wrap" id="tp-wrap">
-    <div class="risk-label">Daily Take Profit <span class="tp-mode" id="tp-mode"></span></div>
-    <div class="risk-track"><div id="tp-fill" class="risk-fill tp-fill"></div></div>
-    <div class="risk-meta"><span id="tp-profit">$0</span> / <span id="tp-target">$0</span></div>
-    <div class="risk-ticks"><span>soft 50%</span><span>warn 80%</span><span>hard 100%</span></div>
-  </div>
-
-  <!-- The chairman sets the day here. POST /api/risk/limits persists to disk. -->
-  <div class="risk-wrap edit-wrap">
-    <div class="risk-label">Set The Day</div>
-    <div class="limit-edit">
-      <label>Daily risk ($) <input id="in-risk" type="number" min="0" step="10" /></label>
-      <label>Take profit ($) <input id="in-tp" type="number" min="0" step="10" /></label>
-      <label class="auto-lbl"><input id="in-tp-auto" type="checkbox" checked /> TP follows risk &times;3</label>
-      <button id="btn-save-limits" class="btn primary" type="button">Save</button>
-      <span id="limits-saved" class="pnl-meta"></span>
-    </div>
-  </div>
-
-  <div id="slot-panel" hidden style="margin:12px 16px;border:1px solid var(--border);border-radius:10px;background:rgba(2,8,20,.6);">
-    <div style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid var(--border);">
-      <span style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;">Trading City — Buildings</span>
-      <span id="slot-summary" style="font-size:11px;color:var(--muted);"></span>
-    </div>
-    <div id="slot-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px;padding:14px;"></div>
-  </div>
-
   <main class="main-grid">
-<aside class="left-panel">
+    <aside class="left-panel">
       <div class="section-title">Scanner Results</div>
-      <div class="account-selector" style="margin-bottom:12px;padding:8px;border:1px solid rgba(255,255,255,0.04);background:rgba(2,8,20,0.5);border-radius:4px;">
-        <div style="font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;">Account</div>
-        <!-- Real destinations, read from Traders/accounts.json via /api/accounts.
-             These were Main/Secondary/Demo — placeholders wired to nothing. -->
-        <select id="account-selector" style="width:100%;background:#0a0a14;border:1px solid rgba(255,255,255,0.1);color:var(--text);font-family:var(--mono);font-size:11px;padding:6px;">
-          <option value="paper">Paper — our own (real prices, simulated fills)</option>
+      <div class="account-box">
+        <label class="account-label" for="account-selector">Account</label>
+        <select id="account-selector" class="account-select">
+          <option value="paper">Paper</option>
           <option value="bitunix">Bitunix — Futures</option>
           <option value="kraken">Kraken — Spot</option>
           <option value="coinbase">Coinbase — Spot</option>
-          <option value="tradingview_demo">TradingView Demo — chart only, cannot trade</option>
+          <option value="tradingview_demo">TradingView Demo</option>
         </select>
-        <div id="account-note" style="font-size:9px;color:var(--muted);margin-top:4px;line-height:1.4;"></div>
       </div>
       <div id="scan-list" class="scan-list">
         <div class="empty">No scan data</div>
@@ -345,71 +207,16 @@
       <div id="detail-wrap">
         <div class="empty">Select a symbol from the scanner</div>
       </div>
+      <div id="chart-area" class="chart-wrap"><div class="chart-empty">No chart selected</div></div>
 
     </section>
   </main>
 
   <footer class="footer">
     <span id="last-refresh">—</span>
-    <span>auto-refresh 30s · GET /api/market/scan · /api/market/setup/:sym · /api/market/ohlcv/:sym · /api/market/ticker/:sym · /api/risk/status</span>
+    <span>auto-refresh 30s</span>
   </footer>
 </div>
-
-<div id="trade-panel" role="dialog" aria-label="Open trade">
-  <div class="panel-title">
-    <span>Open Trade</span>
-    <span class="x" id="trade-panel-x" title="Close">×</span>
-  </div>
-  <form id="trade-form" class="form-grid" autocomplete="off">
-    <div class="field" style="grid-column:1/-1;">
-      <label for="tf-building">Send to building</label>
-      <select id="tf-building" name="building">
-        <option value="">— not assigned to a trader —</option>
-      </select>
-      <div style="font-size:9px;color:var(--muted);margin-top:3px;" id="tf-building-note">Pick which trader in the city this trade belongs to. Trades in different buildings never interfere.</div>
-    </div>
-
-    <div class="field">
-      <label for="tf-symbol">Symbol</label>
-      <input id="tf-symbol" name="symbol" type="text" value="BTC" required />
-    </div>
-    <div class="field">
-      <label for="tf-direction">Direction</label>
-      <select id="tf-direction" name="direction" required>
-        <option value="long">Long</option>
-        <option value="short">Short</option>
-      </select>
-    </div>
-    <div class="field">
-      <label for="tf-entry">Entry Price</label>
-      <input id="tf-entry" name="entry" type="number" step="any" min="0" required /><button type="button" class="mkt-btn" id="tf-market" title="Fill entry at the live market price">Market</button>
-    </div>
-    <div class="field">
-      <label for="tf-size">Margin ($)</label>
-      <div style="font-size:9px;color:var(--muted);margin-top:2px;">Dollars you put up. $2,000 at 10x = a $20,000 position.</div>
-      <input id="tf-size" name="size" type="number" step="any" min="0" required />
-    </div>
-    <div class="field">
-      <label for="tf-leverage">Leverage (x)</label>
-      <input id="tf-leverage" name="leverage" type="number" step="any" min="1" value="10" required />
-    </div>
-    <div class="field">
-      <label for="tf-stop">Stop</label>
-      <input id="tf-stop" name="stop" type="number" step="any" min="0" required />
-    </div>
-    <div class="field full">
-      <label for="tf-target">Target</label>
-      <input id="tf-target" name="target" type="number" step="any" min="0" required />
-    </div>
-    <div class="panel-actions field full">
-      <button type="button" class="btn" id="tf-cancel">Cancel</button>
-      <button type="submit" class="btn primary" id="tf-submit">Submit</button>
-    </div>
-    <div id="trade-error" class="field full"></div>
-  </form>
-</div>
-
-<div id="toast"></div>
 
 <script src="dexview-market.js"></script>
 <script>
@@ -431,12 +238,11 @@
     document.body.innerHTML = `
       <div style="text-align:center;padding:32px;max-width:500px;">
         <div style="font-size:28px;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:#00c8ff;margin-bottom:8px;">Predator</div>
-        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#4a4a60;margin-bottom:24px;">Market Scanner</div>
-        <div style="color:#888;margin-bottom:24px;line-height:1.6;">Live data requires HTTP.<br>Open via the standalone server on port 3001.</div>
+        <div style="font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:#4a4a60;margin-bottom:24px;">Scanner · ranked setups</div>
+        <div style="color:#888;margin-bottom:24px;line-height:1.6;">Live data requires HTTP.</div>
         <button id="open-live" style="padding:14px 28px;border:1px solid rgba(0,200,255,0.45);background:transparent;color:#00c8ff;font-size:12px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;font-family:'Segoe UI',sans-serif;border-radius:4px;"
           onmouseover="this.style.background='rgba(0,200,255,0.1)'"
           onmouseout="this.style.background='transparent'">Open Live Dashboard</button>
-        <div style="margin-top:16px;font-size:11px;color:#4a4a60;font-family:'Courier New',monospace;">http://localhost:3001/predator/dashboard.html</div>
       </div>
     `;
     document.getElementById('open-live').onclick = () => {
@@ -459,15 +265,8 @@
   let pulse = 0;
   let selectedSymbol = null;
   let scanData = [];
-  let risk = { daily_used: 0, daily_limit: null, daily_take_profit: null,
-               daily_profit: null, offline: true };
   let refreshing = false;
 
-  const fmtMoney = (n) => {
-    const v = Number(n) || 0;
-    const sign = v < 0 ? '-' : '';
-    return sign + '$' + Math.abs(v).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-  };
   const fmtPrice = (n) => {
     const v = Number(n) || 0;
     if (Math.abs(v) >= 1000) return v.toLocaleString(undefined, { maximumFractionDigits: 2 });
@@ -488,16 +287,6 @@
     return c > 0 ? 'pos' : c < 0 ? 'neg' : 'flat';
   }
 
-  let toastTimer = null;
-  function toast(msg, isErr) {
-    const el = document.getElementById('toast');
-    el.textContent = msg;
-    el.classList.toggle('err', !!isErr);
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
-  }
-
   async function getJSON(path) {
     const res = await fetch(API + path, { headers: { Accept: 'application/json' } });
     if (!res.ok) throw new Error(path + ' → HTTP ' + res.status);
@@ -508,14 +297,9 @@
     if (refreshing) return;
     refreshing = true;
     try {
-      const [scanRes, riskRes] = await Promise.all([
-        getJSON('/api/market/scan'),
-        getJSON('/api/risk/status').catch(() => ({ ...risk, offline: true })),
-      ]);
-      risk = riskRes || risk;
+      const scanRes = await getJSON('/api/market/scan');
       scanData = Array.isArray(scanRes.setups) ? scanRes.setups : (Array.isArray(scanRes) ? scanRes : []);
 
-      // Fetch Fear & Greed index
       try {
         const fgRes = await getJSON('/api/market/fear-greed');
         const fg = fgRes.value || 0;
@@ -527,16 +311,13 @@
         console.warn('Fear&Greed fetch failed:', e);
       }
 
-      // determine market state — only change if we have real data
       const validScores = scanData.filter(s => (Number(s.score) || 0) > 0);
       if (validScores.length === 0) {
-        // No real data — keep current state or go idle
         if (orbState === 'idle') orbState = 'idle';
       } else {
         const avgScore = validScores.reduce((sum, s) => sum + (Number(s.score) || 0), 0) / validScores.length;
         if (avgScore >= 6) orbState = 'bullish';
         else if (avgScore <= 3) orbState = 'bearish';
-        // else: keep previous state (don't flip to mixed)
       }
       targetRgb = COLORS[orbState].slice();
 
@@ -549,7 +330,6 @@
       document.getElementById('market-state').className = 'status-chip ' + (orbState === 'idle' ? '' : orbState);
 
       renderScanList();
-      renderRisk();
       document.getElementById('last-refresh').textContent = 'updated ' + new Date().toLocaleTimeString();
     } catch (err) {
       const conn = document.getElementById('conn');
@@ -559,23 +339,6 @@
     } finally {
       refreshing = false;
     }
-  }
-
-  function riskPct() {
-    const used = Number(risk.daily_used) || 0;
-    const limit = Number(risk.daily_limit) || 500;
-    if (!limit) return 0;
-    return (used / limit) * 100;
-  }
-
-  function renderRisk() {
-    const pct = riskPct();
-    const fill = document.getElementById('risk-fill');
-    fill.style.width = Math.min(100, pct) + '%';
-    fill.className = 'risk-fill' + (pct >= 100 ? ' hard' : pct >= 80 ? ' crit' : pct >= 50 ? ' warn' : '');
-    document.getElementById('risk-used').textContent = fmtMoney(risk.daily_used).replace('.00', '');
-    document.getElementById('risk-limit').textContent = fmtMoney(risk.daily_limit).replace('.00', '');
-    if (typeof paintTakeProfit === 'function') paintTakeProfit(risk);
   }
 
   function renderScanList() {
@@ -615,15 +378,13 @@
   }
   function escapeAttr(s) { return escapeHtml(s); }
 
-  // DexView chart instance
   let dexChart = null;
   let currentChartTf = '1H';
 
-  // ---------- detail fetch ----------
   async function loadDetail(sym) {
     if (!sym) return;
     selectedSymbol = sym;
-    renderScanList(); // update selection highlight
+    renderScanList();
 
     const wrap = document.getElementById('detail-wrap');
     wrap.innerHTML = '<div class="empty">Loading ' + escapeHtml(sym) + '…</div>';
@@ -638,7 +399,6 @@
       const levels = s.support ? { support: s.support, resistance: s.resistance } : {};
       const signal = s.signal || { action: 'none', confidence: 0, reason: 'no signal engine' };
 
-      // detail card
       const price = Number(s.price) || 0;
       const change = Number(s.change_24h) || 0;
       const score = Number(s.score) || 0;
@@ -657,7 +417,6 @@
       detailHtml += '<div class="detail-field"><div class="k">Timestamp</div><div class="v">' + (s.timestamp ? new Date(s.timestamp).toLocaleTimeString() : '—') + '</div></div>';
       detailHtml += '</div>';
 
-      // levels
       const sup = levels.support || [];
       const res = levels.resistance || [];
       detailHtml += '<div class="levels-row">';
@@ -677,7 +436,6 @@
       detailHtml += '</div>';
       detailHtml += '</div>';
 
-      // signal
       const act = String(signal.action || 'none').toLowerCase();
       const conf = Number(signal.confidence) || 0;
       detailHtml += '<div class="signal-row">';
@@ -689,11 +447,9 @@
       detailHtml += '</div>';
       wrap.innerHTML = detailHtml;
 
-      // DexView SVG chart
       const chartArea = document.getElementById('chart-area');
       const candles = ohlcvRes.candles || [];
       if (candles.length) {
-        // Create or reuse chart
         if (!dexChart) {
           dexChart = DexViewMarket.createChart(chartArea, s.color || '#4db6ff');
         }
@@ -701,7 +457,6 @@
         dexChart.setStatus(currentChartTf + ' ' + (ohlcvRes.timeframe || '1H'));
         dexChart.setMeta(candles.length + ' candles');
 
-        // Build trade plan from signal for overlay
         const tradePlan = buildTradePlanFromSignal(s, signal, price);
         if (tradePlan) {
           dexChart.setTradePlan(tradePlan);
@@ -710,7 +465,6 @@
         chartArea.innerHTML = '<div class="chart-empty">No chart data available</div>';
       }
 
-      // Add timeframe selector for chart
       addChartTimeframeSelector(sym);
 
     } catch (err) {
@@ -729,7 +483,6 @@
     const resistance = setup.resistance || [];
     const isLong = action === 'long' || action === 'buy';
 
-    // Use signal's stop/target if available, else derive from S/R
     let stop = signal.stop_loss;
     let tp1 = signal.take_profits?.tp1 || signal.tp1;
     let tp2 = signal.take_profits?.tp2 || signal.tp2;
@@ -761,7 +514,6 @@
 
   function addChartTimeframeSelector(sym) {
     const chartArea = document.getElementById('chart-area');
-    // Check if selector already exists
     if (document.getElementById('chart-tf-selector')) return;
 
     const selector = document.createElement('div');
@@ -775,7 +527,6 @@
       <button class="tf-btn" data-tf="4H" style="padding:4px 10px;border:1px solid rgba(77,182,255,0.15);background:transparent;color:var(--muted);font-family:inherit;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border-radius:3px;">4H</button>
       <button class="tf-btn" data-tf="1D" style="padding:4px 10px;border:1px solid rgba(77,182,255,0.15);background:transparent;color:var(--muted);font-family:inherit;font-size:9px;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;border-radius:3px;">1D</button>
     `;
-    // Insert at the beginning of chart-area
     chartArea.insertBefore(selector, chartArea.firstChild);
 
     selector.querySelectorAll('.tf-btn').forEach(btn => {
@@ -800,7 +551,7 @@
     if (!dexChart) return;
     const chartArea = document.getElementById('chart-area');
     chartArea.innerHTML = '<div class="chart-empty">Loading ' + tf + ' chart…</div>';
-    dexChart = null; // Force recreate
+    dexChart = null;
 
     try {
       const daysMap = { '1m':1, '5m':1, '15m':1, '1H':7, '4H':14, '1D':90 };
@@ -822,7 +573,6 @@
     }
   }
 
-  // ---------- interactions ----------
   document.getElementById('scan-list').addEventListener('click', (e) => {
     const item = e.target.closest('.scan-item');
     if (!item) return;
@@ -839,262 +589,6 @@
     btn.textContent = 'Rescan';
   });
 
-  const tradePanel = document.getElementById('trade-panel');
-  function openTradePanel() {
-    // prefill from selected symbol if available
-    const sel = scanData.find(s => String(s.symbol).toUpperCase() === selectedSymbol);
-    if (sel && Number(sel.price)) {
-      document.getElementById('tf-symbol').value = selectedSymbol;
-      document.getElementById('tf-entry').value = Number(sel.price).toFixed(sel.price >= 1000 ? 0 : sel.price >= 1 ? 2 : 4);
-    }
-    tradePanel.classList.add('show');
-    document.getElementById('btn-trade').classList.add('active');
-    document.getElementById('tf-symbol').focus();
-  }
-  function closeTradePanel() {
-    tradePanel.classList.remove('show');
-    document.getElementById('btn-trade').classList.remove('active');
-    document.getElementById('trade-error').classList.remove('show');
-  }
-  document.getElementById('btn-trade').addEventListener('click', () => {
-    if (tradePanel.classList.contains('show')) closeTradePanel();
-    else openTradePanel();
-  });
-  document.getElementById('tf-cancel').addEventListener('click', closeTradePanel);
-  document.getElementById('trade-panel-x').addEventListener('click', closeTradePanel);
-
-  document.getElementById('trade-form').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const errEl = document.getElementById('trade-error');
-    errEl.classList.remove('show');
-    const fd = new FormData(e.target);
-    const body = {
-      symbol: String(fd.get('symbol') || '').trim().toUpperCase(),
-      direction: String(fd.get('direction') || 'long').toLowerCase(),
-      entry: Number(fd.get('entry')),
-      size: Number(fd.get('size')),
-      leverage: Number(fd.get('leverage')),
-      stop: Number(fd.get('stop')),
-      target: Number(fd.get('target')),
-    };
-    if (!body.symbol || !Number.isFinite(body.entry) || !Number.isFinite(body.size) ||
-        !Number.isFinite(body.leverage) || !Number.isFinite(body.stop) || !Number.isFinite(body.target)) {
-      errEl.textContent = 'All fields required, numbers must be valid.';
-      errEl.classList.add('show');
-      return;
-    }
-    const btn = document.getElementById('tf-submit');
-    btn.disabled = true;
-    try {
-      const res = await fetch(API + '/api/gaze/position', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || data.success === false) {
-        throw new Error(data.error || data.detail || ('HTTP ' + res.status));
-      }
-      closeTradePanel();
-      pulse = 1;
-      toast('Opened ' + body.symbol + ' ' + body.direction);
-      await refresh();
-    } catch (err) {
-      errEl.textContent = String(err.message || err);
-      errEl.classList.add('show');
-      toast('Open failed: ' + err.message, true);
-    } finally {
-      btn.disabled = false;
-    }
-  });
-
-  document.getElementById('btn-briefing').addEventListener('click', async () => {
-    const btn = document.getElementById('btn-briefing');
-    btn.disabled = true;
-    btn.textContent = 'Loading…';
-    try {
-      const res = await getJSON('/api/checkin/daily');
-      // show in toast (brief) or could open modal
-      toast(res.briefing.split('\n').slice(0,4).join(' | '));
-      console.log('Full briefing:', res.briefing);
-    } catch (err) {
-      toast('Briefing failed: ' + err.message, true);
-    } finally {
-      btn.disabled = false;
-      btn.textContent = 'Daily Briefing';
-    }
-  });
-
-
-  // Building picker — lets you send a trade to a specific trader in the city.
-  async function loadBuildings(formId, onPick) {
-    const sel = document.getElementById(formId + '-building');
-    const note = document.getElementById(formId + '-building-note');
-    if (!sel) return;
-    try {
-      const d = await (await fetch('/api/buildings')).json();
-      sel.innerHTML = '<option value="">— not assigned to a trader —</option>' +
-        d.slots.map(s => `<option value="${s.slot}"${s.symbol ? ' data-sym="' + s.symbol + '"' : ''}>` +
-          `${s.slot} · ${s.symbol} · ${s.trader || 'no trader'} · ${s.account}` +
-          `${s.can_trade ? '' : ' (chart only)'}</option>`).join('');
-      sel.addEventListener('change', () => { if (onPick) onPick(sel.value, sel); });
-      if (note) note.textContent = d.slots.filter(s => s.trader).length + ' of ' +
-        d.slots.length + ' buildings have a trader assigned.';
-    } catch (e) {
-      sel.innerHTML = '<option value="">buildings offline</option>';
-      if (note) note.textContent = 'Could not reach /api/buildings';
-    }
-  }
-
-  loadBuildings('tf', (slot, sel) => {
-    const o = sel.selectedOptions[0];
-    if (o && o.dataset.sym) { const s = document.getElementById('tf-symbol'); if (s) s.value = o.dataset.sym; }
-  });
-
-
-  // Position presets + a live read of what the numbers mean, so you never
-  // have to work out the arithmetic by hand again.
-  
-  // Market entry — fill the entry box with the live price right now.
-  // "Market" is what most entries actually are. Typing a number means a limit
-  // order, and if the market never returns to it the trade never fills.
-  async function fillMarket(pre) {
-    const symEl = document.getElementById(pre === 'tf' ? 'tf-symbol' : 'f-symbol');
-    const entEl = document.getElementById(pre === 'tf' ? 'tf-entry' : 'f-entry');
-    const note  = document.getElementById(pre + '-mkt-note');
-    if (!symEl || !entEl) return;
-    const sym = String(symEl.value || 'BTC').trim().toUpperCase();
-    try {
-      const d = await (await fetch('/api/market/ticker/' + sym.toLowerCase())).json();
-      entEl.value = Number(d.price).toFixed(2);
-      entEl.dataset.market = 'true';
-      if (note) note.textContent = 'Filled at market ' + sym + ' · ' + entEl.value + ' (live at click)';
-      entEl.dispatchEvent(new Event('input', { bubbles: true }));
-    } catch (e) {
-      if (note) note.textContent = 'Could not reach the market price';
-    }
-  }
-
-function wirePositionFields(formPrefix) {
-    const margin = document.getElementById(formPrefix === 'tf' ? 'tf-size' : 'f-size');
-    const lev    = document.getElementById(formPrefix === 'tf' ? 'tf-leverage' : 'f-leverage');
-    const entry  = document.getElementById(formPrefix === 'tf' ? 'tf-entry' : 'f-entry');
-    const stop   = document.getElementById(formPrefix === 'tf' ? 'tf-stop' : 'f-stop');
-    if (!margin) return;
-
-    const wrap = margin.closest('.field');
-    let row = wrap.parentElement.querySelector('.preset-row');
-    if (!row) {
-      row = document.createElement('div');
-      row.className = 'preset-row';
-      const presets = [['1000','5x'],['2000','5x'],['2000','10x'],['5000','5x'],['100','100x']];
-      row.innerHTML = presets.map(([m,l]) =>
-        `<button type="button" class="preset-btn" data-m="${m}" data-l="${l}">$${m} @ ${l}<small>$${Number(m)*Number(l.replace('x','')).toLocaleString()}</small></button>`).join('')
-        + '<button type="button" class="preset-btn" data-m="" data-l="">clear</button>';
-      wrap.parentElement.insertBefore(row, wrap.nextSibling);
-      row.addEventListener('click', (e) => {
-        const b = e.target.closest('.preset-btn');
-        if (!b) return;
-        if (b.dataset.m === '') { margin.value = ''; lev.value = ''; }
-        else { margin.value = b.dataset.m; lev.value = b.dataset.l.replace('x',''); }
-        readPosition();
-      });
-    }
-
-    let ro = wrap.parentElement.querySelector('.pos-readout');
-    if (!ro) {
-      ro = document.createElement('div');
-      ro.className = 'pos-readout';
-      wrap.parentElement.appendChild(ro);
-    }
-    function readPosition() {
-      const m = Number(margin.value), l = Number(lev.value);
-      const e = Number(entry.value), s = Number(stop.value);
-      if (!m || !l) { ro.innerHTML = 'Enter margin and leverage to see the position size.'; return; }
-      const notional = m * l;
-      let risk = '';
-      if (e > 0 && s > 0) {
-        const dist = Math.abs(e - s) / e * 100;
-        const loss = notional * dist / 100;
-        risk = ` · stop <b>${dist.toFixed(2)}%</b> away = <b>$${loss.toFixed(2)}</b> at risk`;
-      }
-      ro.innerHTML = `Margin <b>$${m.toLocaleString()}</b> × <b>${l}x</b> = position size <b>$${notional.toLocaleString()}</b>${risk}`;
-    }
-    [margin, lev, entry, stop].forEach(el => el && el.addEventListener('input', readPosition));
-    readPosition();
-  }
-
-  document.getElementById('tf-market').addEventListener('click', () => fillMarket('tf'));
-  fillMarket('tf');
-  wirePositionFields('tf');
-
-  // ---------- Traders ----------
-  // Every building in the city, who is assigned to it, on what account, and
-  // whether it holds a position. Assignments swap in place; nothing is rebuilt.
-  const CITY = 'http://127.0.0.1:8878';
-  let slotState = null;
-
-  async function loadSlots() {
-    try {
-      const r = await fetch(CITY + '/traders/state', { cache: 'no-store' });
-      slotState = await r.json();
-    } catch (e) {
-      slotState = null;
-    }
-  }
-
-  function renderSlots() {
-    const box = document.getElementById('slot-grid');
-    const sum = document.getElementById('slot-summary');
-    if (!box) return;
-    if (!slotState) {
-      box.innerHTML = '<div class="empty" style="grid-column:1/-1">Control service offline (port 8878)</div>';
-      if (sum) sum.textContent = '';
-      return;
-    }
-    const s = slotState.summary;
-    if (sum) sum.textContent = `${s.assigned}/${s.slots_total} assigned · ${s.in_trade} in trade · ` +
-      `${s.traders_exist} trader(s) exist · ${s.empty} empty`;
-    const opts = slotState.traders.map(t =>
-      `<option value="${t.id}">${t.id} · ${t.symbol}${t.enabled ? '' : ' (off)'}</option>`).join('');
-    box.innerHTML = slotState.slots.map(r => {
-      const cls = r.state === 'in_trade' ? 'win' : r.state === 'in_trade_loss' ? 'lose' :
-                  r.state === 'halted' ? 'halt' : r.state === 'empty' ? 'empty' : 'idle';
-      return `<div class="slot-card ${cls}">
-        <div class="slot-hd"><b>${r.slot}</b><span class="slot-sym">${r.symbol}</span></div>
-        <select class="slot-assign" data-slot="${r.slot}">
-          <option value="">— empty —</option>${opts}
-        </select>
-        <div class="slot-meta">${r.account_label}</div>
-        <div class="slot-detail">${r.detail}</div>
-        <div class="slot-foot">${r.capital ? 'cap ' + r.capital + ' · ' + (r.leverage || '-') + 'x · ' + (r.risk_pct || '-') + '%' : 'no capital'}${r.closed_count ? ' · ' + r.closed_count + ' closed' : ''}</div>
-      </div>`;
-    }).join('');
-    box.querySelectorAll('.slot-assign').forEach(sel => {
-      const cur = (slotState.slots.find(x => x.slot === sel.dataset.slot) || {}).trader || '';
-      sel.value = cur;
-      sel.addEventListener('change', async () => {
-        try {
-          const r = await fetch(CITY + '/traders/assign', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ slot: sel.dataset.slot, trader: sel.value || null }),
-          });
-          slotState = await r.json();
-          renderSlots();
-        } catch (e) { toast('Assign failed: ' + e.message, true); }
-      });
-    });
-  }
-
-  document.getElementById('btn-traders').addEventListener('click', async () => {
-    const p = document.getElementById('slot-panel');
-    const open = p.hidden;
-    p.hidden = !open;
-    if (open) { await loadSlots(); renderSlots(); }
-  });
-
-
-  // Cross-link to Gaze — the tracker that owns positions and P&L.
   document.getElementById('btn-overseer').addEventListener('click', () => {
     window.location.href = '/overseer/app.html';
   });
@@ -1103,29 +597,17 @@ function wirePositionFields(formPrefix) {
     window.location.href = 'http://localhost:3001/gaze/dashboard.html';
   });
 
-  // Account selector — real accounts, and it states plainly which ones cannot trade.
   (async () => {
-    const note = document.getElementById('account-note');
     const sel = document.getElementById('account-selector');
     try {
-      const d = await (await fetch('/api/accounts')).json();
+      const d = await (await fetch(API + '/api/accounts')).json();
       const accts = d.accounts || {};
-      sel.innerHTML = Object.entries(accts).map(([k, v]) =>
-        `<option value="${k}">${v.label}</option>`).join('');
-      const show = () => {
-        const a = accts[sel.value];
-        if (!a) return;
-        note.textContent = a.can_trade
-          ? ('trades · ' + (a.markets || []).join(', ') + (a.leverage ? ' · leverage' : ''))
-          : 'chart only — cannot place orders';
-        note.style.color = a.can_trade ? 'var(--muted)' : 'var(--warn)';
-      };
-      sel.addEventListener('change', show);
-      show();
-    } catch (e) { note.textContent = 'accounts offline'; }
+      const opts = Object.entries(accts).map(([k, v]) =>
+        '<option value="' + escapeAttr(k) + '">' + escapeHtml(v.label || k) + '</option>').join('');
+      if (opts) sel.innerHTML = opts;
+    } catch (e) { /* keep static options */ }
   })();
 
-  // Market View button → opens DexView market in modal
   document.getElementById('btn-market-view').addEventListener('click', () => {
     const sym = selectedSymbol || 'BTC';
     const url = '/predator/dexview-market.html?symbol=' + encodeURIComponent(sym);
@@ -1146,7 +628,6 @@ function wirePositionFields(formPrefix) {
     modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
   });
 
-  // ---------- orb ----------
   const canvas = document.getElementById('orb');
   const ctx = canvas.getContext('2d');
   let W = 0, H = 0, CX = 0, CY = 0;
@@ -1331,103 +812,9 @@ function wirePositionFields(formPrefix) {
   }
   requestAnimationFrame(frame);
 
-  // ---------- boot ----------
   refresh();
   setInterval(refresh, REFRESH_MS);
 
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeTradePanel();
-    if (e.key === 'n' && !e.ctrlKey && !e.metaKey && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
-      openTradePanel();
-    }
-  });
-
-  // Ticker control buttons
-  document.querySelectorAll('.ticker-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.ticker-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      currentChartTf = btn.dataset.tf;
-      if (selectedSymbol) {
-        reloadChartForTimeframe(selectedSymbol, currentChartTf);
-      }
-    });
-  });
-
-  // ── Daily Take Profit + editable limits ────────────────────────────────
-  // The chairman sets the day from here. POST /api/risk/limits persists it, so
-  // the city, the operator prompts and every poll read the same numbers.
-  function $tp(id) { return document.getElementById(id); }
-// A failed read must never render as a plausible number. If the status
-  // endpoint is unreachable the meters say so instead of showing fiction.
-  function riskOffline(st) {
-    return !st || st.offline === true || st.daily_limit === null || st.daily_limit === undefined;
-  }
-
-  function paintTakeProfit(st) {
-    if (typeof riskOffline === 'function' && riskOffline(st)) {
-      if ($tp('tp-profit'))  $tp('tp-profit').textContent  = '\u2014';
-      if ($tp('tp-target')) $tp('tp-target').textContent = 'unavailable';
-      if ($tp('tp-fill'))   $tp('tp-fill').style.width = '0%';
-      if ($tp('tp-mode'))   $tp('tp-mode').textContent = '(no feed)';
-      if ($tp('tp-wrap'))   $tp('tp-wrap').classList.add('offline');
-      if ($tp('in-risk'))   $tp('in-risk').value = '';
-      if ($tp('in-tp'))     $tp('in-tp').value = '';
-      return;
-    }
-    const w0 = $tp('tp-wrap'); if (w0) w0.classList.remove('offline');
-    const tp = Number(st.daily_take_profit || 0);
-    const got = Number(st.daily_profit || 0);
-    const pct = tp > 0 ? Math.min(100, (got / tp) * 100) : 0;
-    const fill = $tp('tp-fill');
-    if (fill) fill.style.width = pct.toFixed(1) + '%';
-    if ($tp('tp-profit')) $tp('tp-profit').textContent = '$' + got.toFixed(0);
-    if ($tp('tp-target')) $tp('tp-target').textContent = '$' + tp.toFixed(0);
-    if ($tp('tp-mode')) $tp('tp-mode').textContent =
-      st.take_profit_mode === 'manual' ? '(fixed)' : '(= risk \u00d7 3)';
-    const w = $tp('tp-wrap');
-    if (w) w.classList.toggle('protect', !!st.protect_mode);
-    if ($tp('in-risk') && document.activeElement !== $tp('in-risk')) {
-      $tp('in-risk').value = Math.round(Number(st.daily_limit || 0));
-    }
-    if ($tp('in-tp') && document.activeElement !== $tp('in-tp')) {
-      $tp('in-tp').value = Math.round(tp);
-    }
-    if ($tp('in-tp-auto')) $tp('in-tp-auto').checked = st.take_profit_mode !== 'manual';
-    window.__riskState = st;
-  }
-
-  async function saveLimits() {
-    const out = $tp('limits-saved');
-    if (typeof riskOffline === 'function' && riskOffline(window.__riskState)) {
-      if (out) out.textContent = 'no feed \u2014 cannot save';
-      return;
-    }
-    const acct = 10000;
-    const risk = Number($tp('in-risk').value);
-    if (!isFinite(risk) || risk < 0) { if (out) out.textContent = 'enter a number'; return; }
-    const body = { account_size: acct, daily_loss_limit_pct: (risk / acct) * 100 };
-    if ($tp('in-tp-auto').checked) {
-      body.daily_take_profit_pct = null;
-    } else {
-      body.daily_take_profit_pct = (Number($tp('in-tp').value) / acct) * 100;
-    }
-    try {
-      const r = await fetch('/api/risk/limits', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
-      });
-      const d = await r.json();
-      if (d && d.ok) { paintTakeProfit(d.status); if (out) out.textContent = 'saved'; }
-      else if (out) out.textContent = 'error: ' + ((d && d.error) || 'rejected');
-    } catch (e) {
-      if (out) out.textContent = 'server unreachable';
-    }
-    setTimeout(function () { if (out) out.textContent = ''; }, 2500);
-  }
-  document.addEventListener('DOMContentLoaded', function () {
-    const b = document.getElementById('btn-save-limits');
-    if (b) b.addEventListener('click', saveLimits);
-  });
 })();
 </script>
 
